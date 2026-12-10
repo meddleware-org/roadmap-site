@@ -26,6 +26,15 @@ describe('the roadmap parser keeps only what the page shows', () => {
     expect(Object.keys(r.phases[0]!.items[0]!).sort()).toEqual(['description', 'dueAt', 'id', 'status', 'title', 'updatedAt'])
   })
 
+  // Only RFC 3339 timestamps pass: the value goes into a `<time datetime>` attribute, and `Date.parse` alone would accept "Dec 5, 2026", a bare date or a day number.
+  it.each([['2026-10-29T12:00:00Z', true], ['2026-10-29T12:00:00.250+01:00', true], ['2026-10-29t12:00:00z', true], ['Dec 5, 2026', false], ['2026-10-29', false], ['2026-10-29 12:00:00', false], ['2026-10-29T12:00Z', false], ['2026-13-40T99:00:00Z', false], ['1', false]])(
+    'timestamp %j is %s',
+    (value, kept) => {
+      const r = parseRoadmap({ schema_version: 1, updated_at: value, phases: [] })!
+      expect(r.updatedAt).toBe(kept ? value : null)
+    },
+  )
+
   // Drops a malformed item or phase instead of breaking the page.
   it('drops a malformed item or phase instead of breaking the page', () => {
     const bad = {

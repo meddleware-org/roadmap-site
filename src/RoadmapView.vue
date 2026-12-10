@@ -49,7 +49,6 @@ async function load() {
     if (!r) throw new Error('not a roadmap')
     roadmap.value = r
     // The record is a bonus: its absence or failure never affects the roadmap.
-    // The record is a bonus: its absence or failure never affects the roadmap.
     getJson(SNAPSHOT_PATH).then((v) => (snapshot.value = parseRoadmapSnapshot(v)), () => (snapshot.value = null))
   } catch {
     failed.value = true

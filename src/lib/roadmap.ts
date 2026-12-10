@@ -56,8 +56,12 @@ export interface Snapshot {
   blobUrl: string | null
 }
 
-/** An ISO 8601 timestamp the browser can read, else null. */
-const when = (v: unknown): string | null => (typeof v === 'string' && v.length <= 40 && !Number.isNaN(Date.parse(v)) ? v : null)
+// An RFC 3339 timestamp: a date, a `T`, a time with optional fractional seconds, and `Z` or an offset. The service writes these; the page shows them
+// in a `<time datetime>` attribute, which the HTML standard requires to be a valid date and time string, so nothing looser is passed on.
+const RFC3339 = /^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/
+
+/** An RFC 3339 timestamp the browser can read, else null (a date in any other form, such as "Dec 5" or a bare date, is dropped). */
+const when = (v: unknown): string | null => (typeof v === 'string' && v.length <= 40 && RFC3339.test(v) && !Number.isNaN(Date.parse(v)) ? v : null)
 
 /** Read one item, keeping only the fields the page shows; null for a malformed item. */
 function parseItem(v: unknown): Item | null {

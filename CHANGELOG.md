@@ -2,6 +2,18 @@
 
 ## [Unreleased]
 
+## [0.0.13] - 2026-12-10
+
+### Fixed
+
+- `VITE_SITE_URL` (the canonical link and `og:url`) must be an `https:` address with no user name, password, query or fragment; any other non-empty value now stops the
+  build with a message that names the variable and does not repeat the value. Before, the pattern accepted `https://user:secret@host/?key=1` and published it in every page, and an
+  invalid value was dropped without a word. An empty value still means no canonical link.
+
+### Changed
+
+- The verifiable-record note tells a visitor to compare the signer's address with the one in the Meddleware guides and in the content hub's README, not only with this page (FU-0074).
+
 ## [0.0.12] - 2026-12-05
 
 ### Added

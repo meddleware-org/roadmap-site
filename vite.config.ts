@@ -8,9 +8,9 @@ import { defineConfig, loadEnv, type Plugin } from 'vite'
 import vue from '@vitejs/plugin-vue'
 // The fleet's shared application settings.
 import { meddlewareApp } from '@meddleware/frontend-config/vite'
+// The canonical address check.
+import { canonicalUrl } from './scripts/site-url.js'
 
-// The Content-Security-Policy the production image sends (Dockerfile `ARG CSP`). `vite preview` sends the same one, so
-// the browser tests run under the real policy and a violation fails them (`upgrade-insecure-requests` is left out only
 /** The Content-Security-Policy the production image sends (Dockerfile `ARG CSP`). `vite preview` sends the same one, so the browser tests run under the real policy and a violation fails them (`upgrade-insecure-requests` is left out only because the preview server speaks plain http on localhost). */
 function imageCsp(): string | undefined {
   try {
@@ -32,8 +32,6 @@ const siteName = (mode: string) => loadEnv(mode, process.cwd(), 'VITE_').VITE_SI
 // Escape a value for use in an HTML attribute.
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 
-// The page's title, description, Open Graph and Twitter tags come from build arguments (no deployment-specific data in the
-// repository). Link previews read the static HTML, so these are fixed at build time; the canonical link and `og:url`
 /** A plugin that replaces `<!-- @meta -->` in index.html with the page's title, description, Open Graph and Twitter tags. They come from build arguments (no deployment-specific data in the repository); link previews read the static HTML, so they are fixed at build time. */
 function meta(): Plugin {
   // The build mode, read once the configuration is resolved.
@@ -52,8 +50,8 @@ function meta(): Plugin {
       const name = siteName(mode)
       // The description, or the default sentence.
       const description = env.VITE_SITE_DESCRIPTION || 'Public roadmap: what is planned, in progress and done.'
-      // The canonical address, only if it is a plain https address.
-      const url = /^https:\/\/[^\s"<>]+$/.test(env.VITE_SITE_URL ?? '') ? env.VITE_SITE_URL!.replace(/\/$/, '') + '/' : ''
+      // The canonical address: empty, or a plain https address; anything else stops the build, naming the variable and never repeating the value.
+      const url = canonicalUrl(env.VITE_SITE_URL)
       // The tags: title, description, Open Graph, Twitter card and (when there is an address) the canonical link.
       const tags = [
         ['title', `<title>${esc(name)}</title>`],
@@ -78,7 +76,6 @@ function meta(): Plugin {
 export default defineConfig((env) =>
   meddlewareApp({
     plugins: [vue(), meta()],
-    // The web manifest carries the deployment's name, like the title and the header.
     // The web manifest carries the deployment's name, like the title and the header.
     name: siteName(env.mode),
     theme: 'light',
