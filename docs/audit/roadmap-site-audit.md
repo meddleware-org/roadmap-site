@@ -36,7 +36,7 @@ The five lenses added from RFC to CONF had their front-matter fields recorded in
 **Review date:** 2026-10-29; 0.0.2 re-verified 2026-10-30 against screenshots (filter layout on phones fixed; deployed); 0.0.3 released 2026-10-31 (Shared shell, tone badges, token-only styling and accessibility gates); frontend-wave delta review 2026-11-01 (real review of the 2026-10-19 → 2026-11-01 changes; see the delta section) · 2026-11-07 (mainnet-readiness sweep) · 2026-11-08 (brand mark) · 2026-11-26 (Part B documentation pass) · 2026-12-10 (RFC, IOP, PRIV, DOCS and CONF lenses applied; 0.0.12)
 **Reviewer:** Internal review
 **Severity ceiling:** Low — a static page of public data, no input, no credentials
-**Status:** RFC, IOP, PRIV, DOCS and CONF lenses applied 2026-12-10: F11 to F13 found and RESOLVED (unreleased), F14 DEFERRED (FU-0211), F15 OPEN (generated page, handed to the workspace). 15 findings: 7 Positive (F1 to F5, F7, F8; F3 was Info and is resolved), 4 RESOLVED (F10 to F13), 1 ACCEPTED (F6), 2 DEFERRED (F9: FU-0074; F14: FU-0211), 1 OPEN (F15). Earlier: Part B documentation pass 2026-11-26 (F10 RESOLVED); C8 — the roadmap page implemented; 42 vitest tests; 14 Chromium tests (flows, link-preview tags, phone width, axe in every theme and season); lint, type-check, build, CSP and dist checks green; the runtime image built from this `dist` passes `scripts/smoke.sh`. The full image build waits for nothing unpublished (the site has no unpublished dependency)
+**Status:** RFC, IOP, PRIV, DOCS and CONF lenses applied 2026-12-10: F11 to F13 found and RESOLVED (unreleased), F14 RESOLVED 2026-12-11 (FU-0211), F15 OPEN (generated page, handed to the workspace). 15 findings: 7 Positive (F1 to F5, F7, F8; F3 was Info and is resolved), 4 RESOLVED (F10 to F13), 1 ACCEPTED (F6), 2 DEFERRED (F9: FU-0074; F14: FU-0211), 1 OPEN (F15). Earlier: Part B documentation pass 2026-11-26 (F10 RESOLVED); C8 — the roadmap page implemented; 42 vitest tests; 14 Chromium tests (flows, link-preview tags, phone width, axe in every theme and season); lint, type-check, build, CSP and dist checks green; the runtime image built from this `dist` passes `scripts/smoke.sh`. The full image build waits for nothing unpublished (the site has no unpublished dependency)
 
 ---
 
@@ -155,7 +155,7 @@ Scope: the changes since the last substantive entry (2026-10-30, 0.0.2, which fi
 **Issue:** found by the DOCS lens (*Declarations and rationale*); a scan of every tracked file for a comment line repeated within three lines found these. **Impact:** none. **Remediation / evidence:** the copies are removed (comments only; type-check, lint, tests and build pass).
 
 ### F14 — The front matter said the documentation lint was on; it is not
-**Severity:** Info   **Disposition:** DEFERRED (FU-0211)
+**Severity:** Info   **Disposition:** RESOLVED 2026-12-11 (FU-0211: `docs: true` is set in `eslint.config.ts` and the lint passes)
 **Where:** this audit's "Doc lints" row (2026-11-26); `eslint.config.ts` (`vueApp({ name })`, no `docs: true`).
 **Issue:** found by the DOCS lens (*Accuracy*): the row claimed a control that is off (the option is off by default and no repository sets it on 2026-12-10). **Impact:** none on the code (every declaration is documented: B.DOCS-1). **Remediation / evidence:** the row is corrected; turning the lint on is FU-0211's second wave.
 
